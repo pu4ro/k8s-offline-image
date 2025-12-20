@@ -46,7 +46,7 @@ load:
 # Retag images for private registry
 retag:
 	@echo "Retagging images for $(PRIVATE_REGISTRY)..."
-	@bash $(SCRIPTS_DIR)/retag-images.sh $(K8S_VERSION) $(PRIVATE_REGISTRY)
+	@bash $(SCRIPTS_DIR)/retag-images.sh retag $(K8S_VERSION)
 
 # Push images to private registry
 push:

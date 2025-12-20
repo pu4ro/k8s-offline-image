@@ -47,14 +47,16 @@ usage() {
 # Function to build image map
 build_image_map() {
     declare -gA IMAGE_MAP=(
-        # Core Kubernetes components
-        ["${K8S_REGISTRY}/kube-apiserver:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kube-apiserver:v${K8S_VERSION}"
-        ["${K8S_REGISTRY}/kube-controller-manager:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kube-controller-manager:v${K8S_VERSION}"
-        ["${K8S_REGISTRY}/kube-scheduler:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kube-scheduler:v${K8S_VERSION}"
-        ["${K8S_REGISTRY}/kube-proxy:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kube-proxy:v${K8S_VERSION}"
-        ["${K8S_REGISTRY}/pause:${PAUSE_VERSION}"]="${PRIVATE_REGISTRY}/pause:${PAUSE_VERSION}"
-        ["${K8S_REGISTRY}/etcd:${ETCD_VERSION}"]="${PRIVATE_REGISTRY}/etcd:${ETCD_VERSION}"
-        ["${K8S_REGISTRY}/coredns/coredns:${COREDNS_VERSION}"]="${PRIVATE_REGISTRY}/coredns:${COREDNS_VERSION}"
+        # Core Kubernetes components (imageRepository: ${PRIVATE_REGISTRY}/kubernetes)
+        ["${K8S_REGISTRY}/kube-apiserver:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/kube-apiserver:v${K8S_VERSION}"
+        ["${K8S_REGISTRY}/kube-controller-manager:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/kube-controller-manager:v${K8S_VERSION}"
+        ["${K8S_REGISTRY}/kube-scheduler:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/kube-scheduler:v${K8S_VERSION}"
+        ["${K8S_REGISTRY}/kube-proxy:v${K8S_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/kube-proxy:v${K8S_VERSION}"
+        ["${K8S_REGISTRY}/pause:${PAUSE_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/pause:${PAUSE_VERSION}"
+        ["${K8S_REGISTRY}/etcd:${ETCD_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/etcd:${ETCD_VERSION}"
+
+        # CoreDNS (dns.imageRepository: ${PRIVATE_REGISTRY}/kubernetes/coredns)
+        ["${K8S_REGISTRY}/coredns/coredns:${COREDNS_VERSION}"]="${PRIVATE_REGISTRY}/kubernetes/coredns/coredns:${COREDNS_VERSION}"
 
         # Flannel
         ["${FLANNEL_REGISTRY}/flannel:${FLANNEL_VERSION}"]="${PRIVATE_REGISTRY}/flannel:${FLANNEL_VERSION}"
